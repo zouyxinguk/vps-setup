@@ -49,3 +49,9 @@ Alpine系统
 curl -fsSL https://raw.githubusercontent.com/zouyxing/vps-setup/refs/heads/main/lxc-wificall.sh | tr -d '\r' | bash
 ```
 
+甲骨文保活
+```bash
+curl -fsSL https://raw.githubusercontent.com/zouyxing/vps-setup/refs/heads/main/oalive.sh | tr -d '\r' | bash
+```
+
+

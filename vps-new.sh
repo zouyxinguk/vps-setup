@@ -173,4 +173,3 @@ log '全部配置完成'
 ok 'Xray 服务正在运行'
 printf '\nXray 端口：%s\nSSH 端口：%s（同时保留 22/tcp）\n旧配置备份目录：%s\n' "$XRAY_PROTOCOL_PORT" "$SSH_PORT" "$BACKUP_DIR"
 printf '\n检查命令：\n  ufw status verbose\n  systemctl status xray --no-pager\n  ss -lntup | grep ":%s"\n' "$XRAY_PROTOCOL_PORT"
-

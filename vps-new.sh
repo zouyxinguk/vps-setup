@@ -29,10 +29,10 @@ if command -v sshd >/dev/null 2>&1; then
 fi
 port_is_free(){ ! ss -H -lntu 2>/dev/null | awk '{print $5}' | grep -Eq "(:|\\])${1}$"; }
 if [[ -z "$XRAY_PROTOCOL_PORT" ]]; then
-  for _ in {1..100}; do candidate=$((30000 + RANDOM % 35001)); if port_is_free "$candidate"; then XRAY_PROTOCOL_PORT="$candidate"; break; fi; done
+  for _ in {1..100}; do candidate=$((40001 + RANDOM % 25535)); if port_is_free "$candidate"; then XRAY_PROTOCOL_PORT="$candidate"; break; fi; done
 fi
 [[ "$XRAY_PROTOCOL_PORT" =~ ^[0-9]+$ ]] || die 'Xray 端口无效。'
-(( XRAY_PROTOCOL_PORT >= 1 && XRAY_PROTOCOL_PORT <= 65535 )) || die 'Xray 端口必须在 1-65535。'
+(( XRAY_PROTOCOL_PORT > 40000 && XRAY_PROTOCOL_PORT <= 65535 )) || die 'Xray 端口必须大于 40000 且不超过 65535。'
 
 log 'VPS 自动配置开始'
 printf '系统：%s\n网卡：%s\nSSH 端口：%s（同时保留 22/tcp）\nXray 端口：%s\n' "${PRETTY_NAME:-unknown}" "$MAIN_INTERFACE" "$SSH_PORT" "$XRAY_PROTOCOL_PORT"
@@ -173,3 +173,4 @@ log '全部配置完成'
 ok 'Xray 服务正在运行'
 printf '\nXray 端口：%s\nSSH 端口：%s（同时保留 22/tcp）\n旧配置备份目录：%s\n' "$XRAY_PROTOCOL_PORT" "$SSH_PORT" "$BACKUP_DIR"
 printf '\n检查命令：\n  ufw status verbose\n  systemctl status xray --no-pager\n  ss -lntup | grep ":%s"\n' "$XRAY_PROTOCOL_PORT"
+
